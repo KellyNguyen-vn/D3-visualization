@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard D3</title>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    .tab-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .tab-buttons button {
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <h1>BÁO CÁO TRỰC QUAN HÓA DỮ LIỆU</h1>
+
+  <!-- Các nút tab -->
+  <div class="tab-buttons">
+    <button onclick="showTab('chart1')">Chart 1</button>
+    <button onclick="showTab('chart2')">Chart 2</button>
+    <button onclick="showTab('chart3')">Chart 3</button>
+    <button onclick="showTab('chart4')">Chart 4</button>
+    <button onclick="showTab('chart5')">Chart 5</button>
+    <button onclick="showTab('chart6')">Chart 6</button>
+    <button onclick="showTab('chart7')">Chart 7</button>
+    <button onclick="showTab('chart8')">Chart 8</button>
+    <button onclick="showTab('chart9')">Chart 9</button>
+    <button onclick="showTab('chart10')">Chart 10</button>
+    <button onclick="showTab('chart11')">Chart 11</button>
+    <button onclick="showTab('chart12')">Chart 12</button>
+  </div>
+
+  <!-- Các vùng hiển thị chart -->
+  <div id="chart1" class="tab-content active"></div>
+  <div id="chart2" class="tab-content"></div>
+  <div id="chart3" class="tab-content"></div>
+  <div id="chart4" class="tab-content"></div>
+  <div id="chart5" class="tab-content"></div>
+  <div id="chart6" class="tab-content"></div>
+  <div id="chart7" class="tab-content"></div>
+  <div id="chart8" class="tab-content"></div>
+  <div id="chart9" class="tab-content"></div>
+  <div id="chart10" class="tab-content"></div>
+  <div id="chart11" class="tab-content"></div>
+  <div id="chart12" class="tab-content"></div>
+
+  <!-- Load xử lý dữ liệu trước -->
+  <script src="xuly.js"></script>
+
+  <!-- Load các chart sau -->
+  <script src="chart1.js"></script>
+  <script src="chart2.js"></script>
+  <script src="chart3.js"></script>
+  <script src="chart4.js"></script>
+  <script src="chart5.js"></script>
+  <script src="chart6.js"></script>
+  <script src="chart7.js"></script>
+  <script src="chart8.js"></script>
+  <script src="chart9.js"></script>
+  <script src="chart10.js"></script>
+  <script src="chart11.js"></script>
+  <script src="chart12.js"></script>
+
+  <!-- Script chuyển tab -->
+  <script>
+    function showTab(id) {
+      document.querySelectorAll('.tab-content').forEach(div => {
+        div.classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+      localStorage.setItem("activeTab", id); // lưu lại tab đang mở
+    }
+
+    // Khi trang load lại, hiển thị tab đã lưu
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedTab = localStorage.getItem("activeTab") || "chart1";
+      showTab(savedTab);
+    });
+  </script>
+</body>
+</html>
